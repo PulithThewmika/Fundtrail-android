@@ -63,15 +63,6 @@ class SyncManager @Inject constructor(
     @IoDispatcher private val io: CoroutineDispatcher,
 ) : SyncRepository {
 
-    /**
-     * The uid sync is paused for, or null when nothing is paused. Pausing is tied to one signed-in
-     * user on purpose: `currentUserId` is a conflating flow, so a sign-out followed quickly by a
-     * sign-in can hide the intervening null. A bare "paused" flag reset on that null would then stay
-     * set and sync would never restart; a different uid is simply never the paused one.
-     *
-     * Exposed read-only so a test can wait for a sign-out to have been observed before signing
-     * back in; conflation makes that unobservable from the auth flow alone.
-     */
     @VisibleForTesting
     internal val pausedForUid = MutableStateFlow<String?>(null)
     private val idle = MutableStateFlow(true)
